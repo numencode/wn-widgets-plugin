@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace NumenCode\Widgets\Tests\Controllers;
 
+use Backend\Widgets\Form;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use NumenCode\Fundamentals\Classes\CmsPermissions;
 use NumenCode\Widgets\Classes\WidgetController;
 use NumenCode\Widgets\Controllers\Counters;
 use NumenCode\Widgets\Controllers\Promotions;
+use NumenCode\Widgets\Models\PromotionGroup;
 use NumenCode\Widgets\Plugin;
 use NumenCode\Widgets\Tests\WidgetsTestCase;
 use ReflectionMethod;
@@ -131,6 +133,46 @@ class WidgetControllerTest extends WidgetsTestCase
         // Form widget handlers (e.g. a repeater's) are not actions
         $this->ajaxRequest('formItemsList::onAddItem');
         $this->assertNull($this->check(new Promotions(), 'update', [5]));
+    }
+
+    public function testDuplicateButtonRespectsThePermissions(): void
+    {
+        $html = $this->updateForm(new Promotions());
+
+        $this->assertStringContainsString('data-request="onDuplicate"', $html);
+
+        $this->ajaxRequest('onDuplicate');
+        $this->assertNull($this->check(new Promotions(), 'update', [1]));
+
+        foreach (['revokeDuplicate', 'revokeCreate'] as $revoke) {
+            CmsPermissions::flush();
+            CmsPermissions::$revoke('editors', Promotions::class);
+
+            $this->assertStringNotContainsString('onDuplicate"', $this->updateForm(new Promotions()), $revoke);
+            $this->assertSame(403, $this->check(new Promotions(), 'update', [1])->getStatusCode(), $revoke);
+        }
+    }
+
+    public function testDuplicateHandlerOpensTheCopy(): void
+    {
+        $group = $this->makeGroup(PromotionGroup::class, [['title' => 'Slide']]);
+
+        $response = (new Promotions())->update_onDuplicate($group->id);
+        $copy = PromotionGroup::where('id', '>', $group->id)->first();
+
+        $this->assertSame('Group (copy)', $copy->title);
+        $this->assertStringEndsWith('/numencode/widgets/promotions/update/' . $copy->id, $response->getTargetUrl());
+    }
+
+    /**
+     * Actions shown at the top of the update form.
+     */
+    protected function updateForm(Promotions $controller): string
+    {
+        $form = new Form($controller, ['model' => new PromotionGroup(), 'context' => 'update', 'fields' => ['title' => ['type' => 'text']]]);
+        $form->bindToController();
+
+        return $form->render();
     }
 
     public function testPluginRegistersAllWidgetTypes(): void

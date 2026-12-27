@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- "Duplicate" button at the top of the edit form of all widget types: copies the widget with all its items (also
+  unpublished ones), their order and all translations, adds "(copy)" to the title and opens the copy. Respects
+  `CmsPermissions::revokeCreate()` and `revokeDuplicate()`.
+
+### Changed
+
+- Requires NumenCode.Fundamentals 2.6 or newer.
+
 ## [2.3.0] - 2026-11-18
 
 ### Added

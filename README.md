@@ -60,6 +60,9 @@ The backend menu **Widgets** has a page for every widget type. Each record is a 
   once, duplicate, unpublish, or copy an item and paste it into another group of the same widget type,
 - a "Published" switch in the sidebar.
 
+The **Duplicate** button at the top of the edit form copies the whole group with all its items and translations (from the
+last saved version), adds "(copy)" to the title and opens the copy.
+
 Each widget type has its own permission (Settings → Administrators → Permissions → Widgets):
 `numencode.widgets.manage_promotions`, `manage_features`, `manage_highlights`, `manage_gallery` and
 `manage_counters`.
@@ -165,6 +168,8 @@ use NumenCode\Widgets\Controllers\Promotions;
 
 CmsPermissions::revokeDelete('publishers', Promotions::class);
 ```
+
+`revokeDuplicate()` removes the "Duplicate" button; `revokeCreate()` does too, because a duplicate is a new record.
 
 Revoked actions are hidden in the toolbars and blocked on the server. Without the update permission, a record opens
 read-only.

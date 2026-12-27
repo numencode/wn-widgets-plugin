@@ -25,6 +25,12 @@ return [
         'layout'             => 'Layout',
         'layout_description' => 'Layout used to display the component',
     ],
+    'duplicate'   => [
+        'button'  => 'Duplicate',
+        'confirm' => 'Duplicate this widget with all its items? The copy is made from the last saved version, without unsaved changes.',
+        'success' => 'The widget has been duplicated. You are now editing the copy.',
+        'title'   => ':title (copy)',
+    ],
     'promotions'  => [
         'name'        => 'Promotions',
         'description' => 'Displays a group of promotions, e.g. as a slider.',

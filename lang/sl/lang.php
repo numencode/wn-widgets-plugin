@@ -20,6 +20,12 @@ return [
         'layout'             => 'Postavitev',
         'layout_description' => 'Postavitev, s katero se prikaže komponenta',
     ],
+    'duplicate'   => [
+        'button'  => 'Podvoji',
+        'confirm' => 'Želite podvojiti ta gradnik z vsemi vnosi? Kopija se ustvari iz zadnje shranjene različice, brez neshranjenih sprememb.',
+        'success' => 'Gradnik je podvojen. Zdaj urejate kopijo.',
+        'title'   => ':title (kopija)',
+    ],
     'promotions'  => [
         'name'        => 'Promocije',
         'description' => 'Prikaže skupino promocij, npr. kot drsnik.',

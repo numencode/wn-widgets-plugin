@@ -8,9 +8,12 @@ use Backend;
 use Backend\Behaviors\FormController;
 use Backend\Behaviors\ListController;
 use Backend\Classes\Controller;
+use Backend\Widgets\Form;
 use BackendMenu;
+use Flash;
 use Lang;
 use NumenCode\Fundamentals\Classes\CmsPermissions;
+use NumenCode\Widgets\Models\WidgetGroup;
 use Request;
 use Response;
 
@@ -25,7 +28,7 @@ use Response;
  *         protected string $widgetType = 'promotions';
  *     }
  *
- * The create, update and delete actions respect NumenCode.Fundamentals CmsPermissions, e.g.
+ * The create, update, delete and duplicate actions respect NumenCode.Fundamentals CmsPermissions, e.g.
  * CmsPermissions::revokeDelete('publishers', Promotions::class) hides the delete buttons for that
  * user group and blocks the delete handlers. Without the update permission, a record opens in preview.
  */
@@ -71,6 +74,38 @@ abstract class WidgetController extends Controller
     }
 
     /**
+     * The "Duplicate" button in the bar at the top of the update form (NumenCode.Fundamentals FormBar).
+     */
+    public function formBarActions(Form $form): string
+    {
+        if ($form->getContext() !== 'update' || !$form->model instanceof WidgetGroup || !$this->canDuplicate()) {
+            return '';
+        }
+
+        return (string) $this->makePartial('form_bar_actions');
+    }
+
+    /**
+     * AJAX handler of the "Duplicate" button: copies the saved group with all its items and opens the copy.
+     */
+    public function update_onDuplicate(mixed $recordId = null): mixed
+    {
+        $copy = $this->formFindModelObject($recordId)->duplicate();
+
+        Flash::success(Lang::get('numencode.widgets::lang.duplicate.success'));
+
+        return Backend::redirect('numencode/widgets/' . $this->widgetType . '/update/' . $copy->getKey());
+    }
+
+    /**
+     * A duplicate is a new record, so it also needs the create permission.
+     */
+    protected function canDuplicate(): bool
+    {
+        return CmsPermissions::canCreate($this) && CmsPermissions::canDuplicate($this);
+    }
+
+    /**
      * Denies the actions revoked with CmsPermissions, before the page or the AJAX handler runs.
      *
      * @param array<int, mixed> $params
@@ -85,6 +120,7 @@ abstract class WidgetController extends Controller
             $action === 'create'                            => CmsPermissions::canCreate($this),
             $action === 'update' && $handler === 'onSave'   => CmsPermissions::canUpdate($this),
             $handler === 'onDelete'                         => CmsPermissions::canDelete($this),
+            $handler === 'onDuplicate'                      => $this->canDuplicate(),
             default                                         => true,
         };
 
