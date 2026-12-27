@@ -38,3 +38,5 @@
     - 'Components declare their menu icon (shown on NumenCode.Bricks bricks)'
 2.3.0:
     - 'Duplicate, publish/unpublish and copy/paste for widget items (requires NumenCode.Fundamentals 2.3)'
+2.4.0:
+    - 'Duplicate button on the edit form: copies a widget with all its items and translations (requires NumenCode.Fundamentals 2.6)'

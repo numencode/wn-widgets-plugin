@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-28
+
 ### Added
 
 - "Duplicate" button at the top of the edit form of all widget types: copies the widget with all its items (also
@@ -180,7 +182,8 @@ see [Upgrading from 1.x](#upgrading-from-1x).
 - Initial release of the **Widgets Plugin** with Counters, Promotions, Features and Highlights, compatible with
   Winter CMS `1.2.7`.
 
-[Unreleased]: https://github.com/numencode/wn-widgets-plugin/compare/v2.3.0...HEAD
+[Unreleased]: https://github.com/numencode/wn-widgets-plugin/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/numencode/wn-widgets-plugin/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/numencode/wn-widgets-plugin/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/numencode/wn-widgets-plugin/compare/v2.1.1...v2.2.0
 [2.1.1]: https://github.com/numencode/wn-widgets-plugin/compare/v2.1.0...v2.1.1
